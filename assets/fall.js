@@ -1,8 +1,8 @@
-// Drifting autumn leaves behind every page. Shared by all games.
+// Drifting Christmas snowflakes behind every page. Shared by all games.
 (function () {
   const c = document.createElement('div');
   c.className = 'leaves'; c.setAttribute('aria-hidden', 'true');
-  const L = ['🍂', '🍁', '🍂', '🍁', '🍃'];
+  const L = ['❄', '❅', '❆', '❄', '❅'];
   for (let i = 0; i < 14; i++) {
     const s = document.createElement('span');
     s.textContent = L[i % L.length];
