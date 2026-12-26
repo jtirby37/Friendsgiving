@@ -11,4 +11,4 @@
 .plist{display:grid;gap:.5rem;width:min(560px,100%);max-height:45vh;overflow:auto}
 .prow{display:flex;gap:.5rem;align-items:center;background:var(--cell);padding:.4rem .7rem;border-radius:10px}
 .prow span{flex:1;font-weight:700;text-align:left}
-select{font:inherit;padding:.3em;border-radius:8px;background:#1d0b07;color:var(--text);border:2px solid var(--cell2)}
+select{font:inherit;padding:.3em;border-radius:8px;background:#091e18;color:var(--text);border:2px solid var(--cell2)}
