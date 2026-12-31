@@ -1,0 +1,56 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        "host": {
+          ".read": "auth != null",
+          ".write": "auth != null && !data.exists()"
+        },
+        "state": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid === root.child('rooms').child($room).child('host').val()"
+        },
+        "teams": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid === root.child('rooms').child($room).child('host').val()"
+        },
+        "assign": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid === root.child('rooms').child($room).child('host').val()"
+        },
+        "publicState": {
+          ".read": true,
+          ".write": "auth != null && auth.uid === root.child('rooms').child($room).child('host').val()"
+        },
+        "teamRoster": {
+          ".read": "auth != null",
+          "$teamId": {
+            ".write": "auth != null && !data.exists()"
+          }
+        },
+        "finalSubmissions": {
+          ".read": "auth != null && auth.uid === root.child('rooms').child($room).child('host').val()",
+          "$teamId": {
+            ".write": "auth != null && !data.exists() && root.child('rooms').child($room).child('players').child(auth.uid).child('teamId').val() === $teamId && root.child('rooms').child($room).child('state').child('finalOpen').val() === true",
+            ".validate": "newData.hasChildren(['wager','answer','submittedBy']) && newData.child('wager').isNumber() && newData.child('wager').val() >= 0 && newData.child('answer').isString() && newData.child('submittedBy').val() === auth.uid"
+          }
+        },
+        "players": {
+          ".read": "auth != null",
+          "$pid": {
+            ".write": "auth != null && (auth.uid === $pid || auth.uid === root.child('rooms').child($room).child('host').val())"
+          }
+        },
+        "buzzes": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid === root.child('rooms').child($room).child('host').val()",
+          "$att": {
+            "$pid": {
+              ".write": "auth != null && auth.uid === $pid && !data.exists() && root.child('rooms').child($room).child('state').child('open').val() === true && root.child('rooms').child($room).child('state').child('attempt').val() === $att && newData.val() === now"
+            }
+          }
+        }
+      }
+    }
+  }
+}
