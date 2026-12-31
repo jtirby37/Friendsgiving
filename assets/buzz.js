@@ -12,8 +12,16 @@ window.Buzz = (function () {
     init() {
       if (!configured()) return Promise.resolve(false);
       if (!ready) {
-        firebase.initializeApp(cfg);
-        ready = firebase.auth().signInAnonymously().then(c => { uid = c.user.uid; db = firebase.database(); return true; });
+        const params = new URLSearchParams(location.search);
+        const slot = params.get('testPlayer');
+        const testing = params.get('role') === 'play' && /^(A|B)$/.test(slot || '');
+        // Independent named Firebase apps prevent test players from sharing the host's UID.
+        const main = firebase.apps.find(a => a.name === '[DEFAULT]') || firebase.initializeApp(cfg);
+        const authApp = testing ? firebase.initializeApp(cfg, 'solo-' + slot) : main;
+        const auth = authApp.auth();
+        ready = (testing ? auth.setPersistence(firebase.auth.Auth.Persistence.SESSION) : Promise.resolve())
+          .then(() => auth.signInAnonymously())
+          .then(c => { uid = c.user.uid; db = authApp.database(); return true; });
       }
       return ready;
     },
