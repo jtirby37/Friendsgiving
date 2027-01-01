@@ -4,7 +4,7 @@
 const $=id=>document.getElementById(id),params=new URLSearchParams(location.search);let game=params.get('game')==='hobillion'?'hobillion':'nye',loaded='';$('game').value=game;
 const base=()=>new URL('../'+game+'/',location.href);
 function url(role,room,slot){const u=base();u.searchParams.set('role',role);if(role==='host')u.searchParams.set('practice','1');if(room)u.searchParams.set('room',room);if(slot)u.searchParams.set('testPlayer',slot);return u.href}
-$('hostFrame').src=url('host');$('game').onchange=()=>{location.href='?game='+$('game').value};
+if(game==='hobillion'){location.replace(new URL('../hobillion/?practice=1',location.href).href)}else $('hostFrame').src=url('host');$('game').onchange=()=>{location.href='?game='+$('game').value};
 function connect(){const code=$('room').value.trim();if(!/^\d{4}$/.test(code)){ $('status').textContent='Enter the four-digit room code shown in the host lobby.';return}if(loaded===code){$('status').textContent='Screens are already connected to room '+code+'.';return}loaded=code;$('aFrame').src=url('play',code,'A');$('bFrame').src=url('play',code,'B');$('tvFrame').src=url('tv',code);$('status').textContent='Screens loaded for room '+code+'. Join as A and B, then start the game in Host.'}
 $('connect').onclick=connect;$('reset').onclick=()=>{if(confirm('Reload the lab? The saved practice game remains available.'))location.reload()};
 setInterval(()=>{try{const code=$('hostFrame').contentDocument?.querySelector('.roomcode')?.textContent.trim();if(/^\d{4}$/.test(code||'')&&$('room').value!==code){$('room').value=code;if(code!==loaded)$('status').textContent='Practice room '+code+' detected. Tap Load player A, B & TV.'}}catch(e){}},700);
